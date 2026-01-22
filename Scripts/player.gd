@@ -8,11 +8,7 @@ extends CharacterBody2D
 var WalkSPD = 50
 var JumpSPD = -150
 const grav = 10
-
-func _ready():
-	var tween = create_tween()
-	tween.tween_property(anim, "modulate", Color.RED, 1.0)
-	tween.tween_property(anim, "scale", Vector2(), 1.0)
+var tween = create_tween()
 	
 
 enum STATES {
