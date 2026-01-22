@@ -1,0 +1,15 @@
+63f7b34db8d8cdea90c76aacccf841ec
+::res://::1769044417
+icon.svg::CompressedTexture2D::2776308683060824875::1769013333::1769013337::1::::<><><>0<>0<>bf29e019e0c1300cb1a5e8476a086bf9<>res://.godot/imported/icon.svg-218a8f2b3041327d8a5756f3a245f83b.ctex::
+::res://Assets/::1769046006
+Ground.png::CompressedTexture2D::8056181718056946787::1769046006::1769046009::1::::<><><>0<>0<>cec38c2f140b0a256b75dab1c5286755<>res://.godot/imported/Ground.png-aeb7a1d8db49b7237ba0ddac0aaaf99f.ctex::
+::res://Assets/Player/::1769044476
+PlayerFall.png::CompressedTexture2D::6047827417356737854::1769044468::1769044476::1::::<><><>0<>0<>fd1fdeaf58d79f65eb955390e7766e12<>res://.godot/imported/PlayerFall.png-07add8f9662a6e9e0fbc200c6c512617.ctex::
+PlayerIdle.png::CompressedTexture2D::25628841141617902::1769044436::1769044438::1::::<><><>0<>0<>32fea8ddee8ff6ed500e285db2ee2067<>res://.godot/imported/PlayerIdle.png-e36f7affe38a06899e4354428b707902.ctex::
+PlayerJump.png::CompressedTexture2D::7179951312622367739::1769044153::1769044418::1::::<><><>0<>0<>02c7b5534b5f8ee6de9653177127660f<>res://.godot/imported/PlayerJump.png-3bc97cacf2215646b3fb802582fbea9b.ctex::
+PlayerRun.png::CompressedTexture2D::3084556509915955247::1769039515::1769039614::1::::<><><>0<>0<>0851a91d5982e945c9f91bc2834098ee<>res://.godot/imported/PlayerRun.png-cfc26bd0936d8ca548c62c72d78f79f7.ctex::
+::res://Cenas/::1769044672
+game.tscn::PackedScene::9153835097117377641::1769036731::0::1::::<><><>0<>0<><>::uid://cujp54fldnrj3::::res://Cenas/player.tscn
+player.tscn::PackedScene::6196163500047537482::1769044672::0::1::::<><><>0<>0<><>::uid://b7jh1yupavhoe::::res://Scripts/player.gd<>uid://modrm5lch0a::::res://Assets/Player/PlayerIdle.png<>uid://csfu3mcf0pbxe::::res://Assets/Player/PlayerFall.png<>uid://bj7ggvquk80it::::res://Assets/Player/PlayerRun.png<>uid://daka0p8hf8rfv::::res://Assets/Player/PlayerJump.png
+::res://Scripts/::1769045098
+player.gd::GDScript::4651515821626424964::1769045098::0::1::::<>CharacterBody2D<><>0<>0<><>::

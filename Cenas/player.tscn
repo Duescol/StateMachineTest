@@ -1,0 +1,90 @@
+[gd_scene load_steps=12 format=3 uid="uid://cujp54fldnrj3"]
+
+[ext_resource type="Script" uid="uid://b7jh1yupavhoe" path="res://Scripts/player.gd" id="1_pmvhq"]
+[ext_resource type="Texture2D" uid="uid://modrm5lch0a" path="res://Assets/Player/PlayerIdle.png" id="2_pmvhq"]
+[ext_resource type="Texture2D" uid="uid://csfu3mcf0pbxe" path="res://Assets/Player/PlayerFall.png" id="2_yuqgu"]
+[ext_resource type="Texture2D" uid="uid://bj7ggvquk80it" path="res://Assets/Player/PlayerRun.png" id="3_iersn"]
+[ext_resource type="Texture2D" uid="uid://daka0p8hf8rfv" path="res://Assets/Player/PlayerJump.png" id="4_jx05c"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_iersn"]
+atlas = ExtResource("2_pmvhq")
+region = Rect2(0, 0, 8, 8)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5p0qj"]
+atlas = ExtResource("2_pmvhq")
+region = Rect2(8, 0, 8, 8)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yuqgu"]
+atlas = ExtResource("3_iersn")
+region = Rect2(0, 0, 8, 8)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jx05c"]
+atlas = ExtResource("3_iersn")
+region = Rect2(8, 0, 8, 8)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_yuqgu"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_yuqgu")
+}],
+"loop": true,
+"name": &"Fall",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_iersn")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5p0qj")
+}],
+"loop": true,
+"name": &"Idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_jx05c")
+}],
+"loop": true,
+"name": &"Jump",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yuqgu")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jx05c")
+}],
+"loop": true,
+"name": &"Run",
+"speed": 5.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_pmvhq"]
+radius = 3.0
+height = 8.0
+
+[node name="Player" type="CharacterBody2D" node_paths=PackedStringArray("SttDebug", "anim")]
+script = ExtResource("1_pmvhq")
+SttDebug = NodePath("SttDebug")
+anim = NodePath("Anim")
+
+[node name="SttDebug" type="Label" parent="."]
+offset_left = -20.0
+offset_top = -38.0
+offset_right = 20.0
+offset_bottom = -15.0
+text = "State"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Anim" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_yuqgu")
+animation = &"Idle"
+autoplay = "Idle"
+
+[node name="Coll" type="CollisionShape2D" parent="."]
+shape = SubResource("CapsuleShape2D_pmvhq")
