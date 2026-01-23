@@ -1,7 +1,7 @@
+Label
 TileMapLayer
 AnimatedSprite2D
 Camera2D
-Label
 CollisionShape2D
 StaticBody2D
 CharacterBody2D

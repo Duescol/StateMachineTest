@@ -67,9 +67,10 @@ animations = [{
 radius = 3.0
 height = 8.0
 
-[node name="Player" type="CharacterBody2D" node_paths=PackedStringArray("SttDebug", "anim")]
+[node name="Player" type="CharacterBody2D" node_paths=PackedStringArray("SttDebug", "OnWallDebug", "anim")]
 script = ExtResource("1_pmvhq")
 SttDebug = NodePath("SttDebug")
+OnWallDebug = NodePath("OnWallDebug")
 anim = NodePath("Anim")
 
 [node name="SttDebug" type="Label" parent="."]
@@ -80,6 +81,13 @@ offset_bottom = -15.0
 text = "State"
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="OnWallDebug" type="Label" parent="."]
+offset_left = -21.0
+offset_top = -24.0
+offset_right = 20.0
+offset_bottom = -1.0
+text = "Wall?"
 
 [node name="Anim" type="AnimatedSprite2D" parent="."]
 sprite_frames = SubResource("SpriteFrames_yuqgu")
