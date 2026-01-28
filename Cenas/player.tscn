@@ -1,10 +1,12 @@
-[gd_scene load_steps=12 format=3 uid="uid://cujp54fldnrj3"]
+[gd_scene load_steps=16 format=3 uid="uid://cujp54fldnrj3"]
 
 [ext_resource type="Script" uid="uid://b7jh1yupavhoe" path="res://Scripts/player.gd" id="1_pmvhq"]
+[ext_resource type="Texture2D" uid="uid://djvo7gbk47kth" path="res://Assets/Player/PlayerDive.png" id="2_jx05c"]
 [ext_resource type="Texture2D" uid="uid://modrm5lch0a" path="res://Assets/Player/PlayerIdle.png" id="2_pmvhq"]
 [ext_resource type="Texture2D" uid="uid://csfu3mcf0pbxe" path="res://Assets/Player/PlayerFall.png" id="2_yuqgu"]
 [ext_resource type="Texture2D" uid="uid://bj7ggvquk80it" path="res://Assets/Player/PlayerRun.png" id="3_iersn"]
 [ext_resource type="Texture2D" uid="uid://daka0p8hf8rfv" path="res://Assets/Player/PlayerJump.png" id="4_jx05c"]
+[ext_resource type="Texture2D" uid="uid://b7odgt4ybe0ip" path="res://Assets/Player/PlayerWall.png" id="7_8vhvd"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_iersn"]
 atlas = ExtResource("2_pmvhq")
@@ -24,6 +26,14 @@ region = Rect2(8, 0, 8, 8)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_yuqgu"]
 animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_jx05c")
+}],
+"loop": true,
+"name": &"Dive",
+"speed": 5.0
+}, {
 "frames": [{
 "duration": 1.0,
 "texture": ExtResource("2_yuqgu")
@@ -61,38 +71,65 @@ animations = [{
 "loop": true,
 "name": &"Run",
 "speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("7_8vhvd")
+}],
+"loop": true,
+"name": &"Wall",
+"speed": 5.0
 }]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_pmvhq"]
 radius = 3.0
 height = 8.0
 
-[node name="Player" type="CharacterBody2D" node_paths=PackedStringArray("SttDebug", "OnWallDebug", "anim")]
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_8vhvd"]
+radius = 4.0
+height = 8.0
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_e2nbm"]
+radius = 3.0
+height = 6.0
+
+[node name="Player" type="CharacterBody2D" node_paths=PackedStringArray("SttDebug", "anim", "damageArea", "diveArea")]
 script = ExtResource("1_pmvhq")
 SttDebug = NodePath("SttDebug")
-OnWallDebug = NodePath("OnWallDebug")
 anim = NodePath("Anim")
+damageArea = NodePath("Damage")
+diveArea = NodePath("Dive")
 
 [node name="SttDebug" type="Label" parent="."]
-offset_left = -20.0
-offset_top = -38.0
-offset_right = 20.0
-offset_bottom = -15.0
+offset_left = -3.999998
+offset_top = -7.999998
+offset_right = 36.0
+offset_bottom = 15.000002
+scale = Vector2(0.17974508, 0.17974508)
 text = "State"
 horizontal_alignment = 1
 vertical_alignment = 1
-
-[node name="OnWallDebug" type="Label" parent="."]
-offset_left = -21.0
-offset_top = -24.0
-offset_right = 20.0
-offset_bottom = -1.0
-text = "Wall?"
+metadata/_edit_use_anchors_ = true
 
 [node name="Anim" type="AnimatedSprite2D" parent="."]
 sprite_frames = SubResource("SpriteFrames_yuqgu")
-animation = &"Idle"
+animation = &"Dive"
 autoplay = "Idle"
 
 [node name="Coll" type="CollisionShape2D" parent="."]
 shape = SubResource("CapsuleShape2D_pmvhq")
+
+[node name="Dive" type="Area2D" parent="." groups=["PlayerDamage"]]
+
+[node name="Coll" type="CollisionShape2D" parent="Dive"]
+rotation = 1.5707964
+shape = SubResource("CapsuleShape2D_8vhvd")
+
+[node name="Damage" type="Area2D" parent="." groups=["PlayerDamage"]]
+
+[node name="Coll" type="CollisionShape2D" parent="Damage"]
+position = Vector2(0, 2)
+shape = SubResource("CapsuleShape2D_e2nbm")
+
+[node name="Camera2D" type="Camera2D" parent="."]
+offset = Vector2(0, -24.025)

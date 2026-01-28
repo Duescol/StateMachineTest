@@ -1,2 +1,3 @@
-res://Scripts/player.gd
-res://Cenas/game.tscn
+res://Cenas/enemy.tscn
+res://Scripts/enemy.gd
+res://Cenas/player.tscn

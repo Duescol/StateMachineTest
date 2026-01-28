@@ -21,6 +21,11 @@ window/size/viewport_width=160
 window/size/viewport_height=90
 window/stretch/mode="canvas_items"
 
+[global_group]
+
+PlayerDamage="Areas that the player apply damage to others"
+EnemyDamage="Areas that the enemy apply damage to the player"
+
 [input]
 
 Left={

@@ -1,0 +1,68 @@
+[gd_scene load_steps=9 format=3 uid="uid://bx7qlt2xirx3g"]
+
+[ext_resource type="Script" uid="uid://pymso4nl1pwu" path="res://Scripts/enemy.gd" id="1_1ejt6"]
+[ext_resource type="Texture2D" uid="uid://c5d8nov1dht8m" path="res://Assets/Enemy/EnemyRun.png" id="1_pooe4"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1ejt6"]
+atlas = ExtResource("1_pooe4")
+region = Rect2(0, 0, 8, 8)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rk41v"]
+atlas = ExtResource("1_pooe4")
+region = Rect2(8, 0, 8, 8)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_qmbps"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1ejt6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rk41v")
+}],
+"loop": true,
+"name": &"Run",
+"speed": 5.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_fxmc8"]
+radius = 3.0
+height = 6.0
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_poyks"]
+radius = 1.0
+height = 4.0
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_o8lmi"]
+radius = 1.0
+height = 4.0
+
+[node name="Enemy" type="CharacterBody2D"]
+script = ExtResource("1_1ejt6")
+
+[node name="Anim" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_qmbps")
+animation = &"Run"
+autoplay = "Run"
+frame_progress = 0.55372053
+
+[node name="Coll" type="CollisionShape2D" parent="."]
+position = Vector2(0, 1)
+shape = SubResource("CapsuleShape2D_fxmc8")
+
+[node name="Damage" type="Area2D" parent="." groups=["EnemyDamage"]]
+position = Vector2(1, 0)
+
+[node name="Coll" type="CollisionShape2D" parent="Damage"]
+position = Vector2(0, -2)
+shape = SubResource("CapsuleShape2D_poyks")
+
+[node name="Hurt" type="Area2D" parent="."]
+position = Vector2(1, 0)
+
+[node name="Coll" type="CollisionShape2D" parent="Hurt"]
+position = Vector2(-2, -1)
+rotation = 1.5707964
+shape = SubResource("CapsuleShape2D_o8lmi")
+
+[connection signal="area_entered" from="Hurt" to="." method="_on_hurt_area_entered"]

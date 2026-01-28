@@ -2,14 +2,16 @@ extends CharacterBody2D
 
 # DEBUG VARS
 @export var SttDebug : Label
-@export var OnWallDebug : Label
 
 # VARIABLES
 @export var anim : AnimatedSprite2D
+@export var damageArea : Area2D
+@export var diveArea : Area2D
 var WalkSPD = 50
 var JumpSPD = -150
 const grav = 10
 var tween = create_tween()
+
 	
 
 enum STATES {
@@ -28,20 +30,12 @@ var curry = STATES.FLOOR
 func Move():
 	var dir = Input.get_axis("Left","Right")
 	velocity.x = dir * WalkSPD
-	
-	if velocity.x == 0:
-		anim.play("Idle")
-	else:
-		anim.play("Run",2)
 		
 	if dir == -1:
 		anim.flip_h = true
 	elif dir == 1:
 		anim.flip_h = false
-	 
-		
-		
-	
+
 func AppGrav(m):
 	velocity.y += grav * m
 
@@ -50,38 +44,34 @@ func DVC(dir): # Direction Variable Correction
 		return true
 	elif dir == 1 :
 		return false
-		
+
 func _physics_process(_delta: float) -> void:
 	
 	match curry:
 		
 		STATES.FLOOR:
 			# Properties
-			var dir = Input.get_axis("Left","Right")
-			velocity.x = dir * WalkSPD
+			Move()
 			
 			# Animations
 			if velocity.x == 0:
 				anim.play("Idle")
 			else:
 				anim.play("Run",2)
-				
-			if dir == -1:
-				anim.flip_h = true
-			elif dir == 1:
-				anim.flip_h = false
-					
-			# Trocas
 			
+			
+			# Trocas
 			if Input.is_action_just_pressed("Jump"):
 				troca(STATES.JUMP)
 			
 			elif !self.is_on_floor():
 				troca(STATES.FALL)
-				
+	
 		STATES.JUMP:
 			# Properties
 			AppGrav(1)
+			
+			
 			
 			var dir = Input.get_axis("Left","Right")
 			velocity.x = dir * WalkSPD
@@ -131,11 +121,14 @@ func _physics_process(_delta: float) -> void:
 			# Trocas
 			if self.is_on_floor():
 				troca(STATES.FLOOR)
+			elif is_on_wall_only():
+				troca(STATES.FALL)
 		
 		STATES.WALL:
 			# Properties
 			AppGrav(0.2)
 			
+			Move()
 			# Animations
 			
 			
@@ -153,7 +146,6 @@ func _physics_process(_delta: float) -> void:
 			
 	# Debugs
 	SttDebug.text = str(curry)
-	OnWallDebug.text = str(is_on_wall_only())
 	#
 	
 	move_and_slide()
@@ -179,6 +171,8 @@ func troca(prox : STATES):
 			
 		STATES.DIVE:
 			# Animations
+			anim.play("Dive")
+			
 			var _dir
 			if anim.flip_h:
 				_dir = -1
@@ -190,11 +184,14 @@ func troca(prox : STATES):
 			velocity.x = WalkSPD * 1.9 * _dir
 			
 		STATES.WALL:
+			# Animations
+			anim.play("Wall")
+			
 			# Properties
 			velocity.y = 10 
 			
 		STATES.WJUMP:
-			# Animations
+			# Animations 
 			var _dir
 			if anim.flip_h:
 				_dir = -1

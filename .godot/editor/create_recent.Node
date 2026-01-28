@@ -1,7 +1,8 @@
+CollisionShape2D
+Area2D
+AnimatedSprite2D
+CharacterBody2D
+Camera2D
 Label
 TileMapLayer
-AnimatedSprite2D
-Camera2D
-CollisionShape2D
 StaticBody2D
-CharacterBody2D
