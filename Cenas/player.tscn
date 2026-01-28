@@ -1,4 +1,4 @@
-[gd_scene load_steps=16 format=3 uid="uid://cujp54fldnrj3"]
+[gd_scene format=3 uid="uid://cujp54fldnrj3"]
 
 [ext_resource type="Script" uid="uid://b7jh1yupavhoe" path="res://Scripts/player.gd" id="1_pmvhq"]
 [ext_resource type="Texture2D" uid="uid://djvo7gbk47kth" path="res://Assets/Player/PlayerDive.png" id="2_jx05c"]
@@ -93,14 +93,14 @@ height = 8.0
 radius = 3.0
 height = 6.0
 
-[node name="Player" type="CharacterBody2D" node_paths=PackedStringArray("SttDebug", "anim", "damageArea", "diveArea")]
+[node name="Player" type="CharacterBody2D" unique_id=126136318 node_paths=PackedStringArray("SttDebug", "anim", "DamageArea", "DiveArea")]
 script = ExtResource("1_pmvhq")
 SttDebug = NodePath("SttDebug")
 anim = NodePath("Anim")
-damageArea = NodePath("Damage")
-diveArea = NodePath("Dive")
+DamageArea = NodePath("Damage/DamageCollColl")
+DiveArea = NodePath("Dive/DiveColl")
 
-[node name="SttDebug" type="Label" parent="."]
+[node name="SttDebug" type="Label" parent="." unique_id=1473987351]
 offset_left = -3.999998
 offset_top = -7.999998
 offset_right = 36.0
@@ -111,25 +111,27 @@ horizontal_alignment = 1
 vertical_alignment = 1
 metadata/_edit_use_anchors_ = true
 
-[node name="Anim" type="AnimatedSprite2D" parent="."]
+[node name="Anim" type="AnimatedSprite2D" parent="." unique_id=1463321704]
 sprite_frames = SubResource("SpriteFrames_yuqgu")
 animation = &"Dive"
 autoplay = "Idle"
 
-[node name="Coll" type="CollisionShape2D" parent="."]
+[node name="Coll" type="CollisionShape2D" parent="." unique_id=1810360451]
 shape = SubResource("CapsuleShape2D_pmvhq")
 
-[node name="Dive" type="Area2D" parent="." groups=["PlayerDamage"]]
+[node name="Dive" type="Area2D" parent="." unique_id=2143425277 groups=["PlayerDamage"]]
 
-[node name="Coll" type="CollisionShape2D" parent="Dive"]
+[node name="DiveColl" type="CollisionShape2D" parent="Dive" unique_id=277590271]
 rotation = 1.5707964
 shape = SubResource("CapsuleShape2D_8vhvd")
+disabled = true
 
-[node name="Damage" type="Area2D" parent="." groups=["PlayerDamage"]]
+[node name="Damage" type="Area2D" parent="." unique_id=260289276 groups=["PlayerDamage"]]
 
-[node name="Coll" type="CollisionShape2D" parent="Damage"]
+[node name="DamageCollColl" type="CollisionShape2D" parent="Damage" unique_id=783995247]
 position = Vector2(0, 2)
 shape = SubResource("CapsuleShape2D_e2nbm")
+disabled = true
 
-[node name="Camera2D" type="Camera2D" parent="."]
+[node name="Camera2D" type="Camera2D" parent="." unique_id=276318914]
 offset = Vector2(0, -24.025)

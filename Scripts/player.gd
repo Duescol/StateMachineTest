@@ -5,12 +5,12 @@ extends CharacterBody2D
 
 # VARIABLES
 @export var anim : AnimatedSprite2D
-@export var damageArea : Area2D
-@export var diveArea : Area2D
+@export var DamageArea : CollisionShape2D
+@export var DiveArea : CollisionShape2D
 var WalkSPD = 50
 var JumpSPD = -150
 const grav = 10
-var tween = create_tween()
+#var tween = create_tween()
 
 	
 
@@ -53,6 +53,9 @@ func _physics_process(_delta: float) -> void:
 			# Properties
 			Move()
 			
+			DiveArea.disabled = true
+			DamageArea.disabled = true
+			
 			# Animations
 			if velocity.x == 0:
 				anim.play("Idle")
@@ -71,7 +74,7 @@ func _physics_process(_delta: float) -> void:
 			# Properties
 			AppGrav(1)
 			
-			
+			DamageArea.disabled = false
 			
 			var dir = Input.get_axis("Left","Right")
 			velocity.x = dir * WalkSPD
@@ -84,17 +87,23 @@ func _physics_process(_delta: float) -> void:
 			
 			# Trocas
 			if Input.is_action_just_pressed("Dive"):
+				DamageArea.disabled = true
 				troca(STATES.DIVE)
 			
 			elif Input.is_action_just_released("Jump") or velocity.y >= 0:
 				velocity.y = 0
+				DamageArea.disabled = true
 				troca(STATES.FALL)
+				
 			elif is_on_wall_only() and DVC(dir) == anim.flip_h:
+				DamageArea.disabled = true
 				troca(STATES.WALL)
 		
 		STATES.FALL:
 			# Properties
 			AppGrav(1)
+			
+			DamageArea.disabled = false
 			
 			var dir = Input.get_axis("Left","Right")
 			velocity.x = dir * WalkSPD
@@ -107,26 +116,35 @@ func _physics_process(_delta: float) -> void:
 			
 			# Trocas
 			if Input.is_action_just_pressed("Dive"):
+				DamageArea.disabled = true
 				troca(STATES.DIVE)
 				
 			if self.is_on_floor():
+				DamageArea.disabled = true
 				troca(STATES.FLOOR)
 			elif is_on_wall_only():
+				DamageArea.disabled = true
 				troca(STATES.WALL)
 			
 		STATES.DIVE:
 			# Properties
 			AppGrav(1)
 			
+			DiveArea.disabled = false
+			
 			# Trocas
 			if self.is_on_floor():
+				DiveArea.disabled = true
 				troca(STATES.FLOOR)
 			elif is_on_wall_only():
+				DiveArea.disabled = true
 				troca(STATES.FALL)
 		
 		STATES.WALL:
 			# Properties
 			AppGrav(0.2)
+			
+			DamageArea.disabled = false
 			
 			Move()
 			# Animations
@@ -134,6 +152,7 @@ func _physics_process(_delta: float) -> void:
 			
 			#Trocas
 			if !is_on_wall_only():
+				DamageArea.disabled = true
 				troca(STATES.FLOOR)
 			elif Input.is_action_just_pressed("Jump"):
 				troca(STATES.WJUMP)
